@@ -1,0 +1,9 @@
+<view class="martyrs-list">
+    <view class="martyr-card" wx:for="{{martyrs}}" wx:key="name" bindtap="goToDetail" data-item="{{item}}">
+      <image class="martyr-image" src="{{item.image_path}}" mode="aspectFill"></image>
+      <view class="martyr-info">
+        <text class="martyr-name">{{item.lsml_name}}</text>
+        <text class="martyr-years">{{item.life_time}}</text>
+      </view>
+    </view>
+  </view>

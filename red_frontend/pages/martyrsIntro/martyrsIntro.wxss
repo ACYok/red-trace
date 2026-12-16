@@ -1,0 +1,223 @@
+.cemetery-intro-container {
+  background: #f8f8f8;
+  min-height: 100vh;
+}
+.cemetery-intro-header {
+  display: flex;
+  align-items: center;
+  background: #ff7e5e;
+  color: #fff;
+  padding: 20rpx 0 20rpx 30rpx;
+}
+.back-btn {
+  font-size: 40rpx;
+  margin-right: 30rpx;
+  cursor: pointer;
+}
+.cemetery-intro-title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+.cemetery-intro-card {
+  background: #fff;
+  margin: 30rpx 30rpx 0 30rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.08);
+  display: flex;
+  padding: 30rpx;
+}
+.cemetery-intro-img {
+  width: 180rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  margin-right: 30rpx;
+  object-fit: cover;
+  border: 4rpx solid #e0e0e0;
+}
+.cemetery-intro-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cemetery-intro-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #222;
+}
+.cemetery-intro-address {
+  font-size: 26rpx;
+  color: #888;
+  margin: 10rpx 0 0 0;
+}
+.cemetery-intro-section {
+  background: #fff;
+  margin: 30rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.08);
+  padding: 30rpx;
+}
+.cemetery-intro-section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ff7e5e;
+  margin-bottom: 20rpx;
+}
+.cemetery-intro-section-content {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+.cemetery-intro-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin: 30rpx 0 0 0;
+  gap: 20rpx;
+}
+.action-btn {
+  background: #ffb940;
+  color: #fff;
+  font-size: 28rpx;
+  border-radius: 12rpx;
+  padding: 12rpx 28rpx;
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+  border: none;
+  width: 18%;
+  height: 25px;
+}
+.action-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 10rpx;
+  vertical-align: middle;
+}
+
+.action-btn[disabled], .action-btn[style*="opacity:0.6"] {
+  background: #ffb940;
+  color: #fff;
+}
+.cemetery-top-actions {
+  display: flex;
+  justify-content: space-between;
+  margin: 30rpx 30rpx 0 30rpx;
+}
+.top-action-btn {
+  background: #fff0d9;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 32%;
+  padding: 16rpx 0 10rpx 0;
+}
+.top-action-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 4rpx;
+}
+.top-action-label {
+  color: #e08a00;
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 2rpx;
+}
+.top-action-count {
+  color: #e08a00;
+  font-size: 24rpx;
+  margin-top: 2rpx;
+}
+.comment-input-area {
+  background: #fff;
+  margin: 20rpx 30rpx 0 30rpx;
+  border-radius: 16rpx;
+  padding: 20rpx 20rpx 10rpx 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+.comment-identity-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 26rpx;
+  color: #444;
+  margin-bottom: 10rpx;
+}
+.picker-text {
+  color: #e08a00;
+  font-weight: bold;
+  margin: 0 6rpx;
+  font-size: 28rpx;
+}
+.comment-identity-row text {
+  margin: 0 2rpx;
+}
+.comment-textarea-row {
+  display: flex;
+  align-items: center;
+}
+.comment-input {
+  flex: 1;
+  border: 1rpx solid #eee;
+  border-radius: 8rpx;
+  padding: 10rpx 16rpx;
+  font-size: 26rpx;
+  margin-right: 12rpx;
+}
+.comment-btn {
+  background: #ffd600;
+  color: #fff;
+  font-size: 28rpx;
+  border-radius: 8rpx;
+  padding: 10rpx 28rpx;
+  border: none;
+  font-weight: bold;
+}
+.realtime-title {
+  background: #ff7e5e;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 32rpx;
+  margin: 30rpx 30rpx 0 30rpx;
+  padding: 16rpx 0;
+  letter-spacing: 2rpx;
+}
+.comment-list {
+  margin: 0 30rpx 30rpx 30rpx;
+}
+.comment-item {
+  background: #fff;
+  border-radius: 12rpx;
+  margin-top: 18rpx;
+  padding: 18rpx 20rpx 10rpx 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+.comment-content {
+  font-size: 28rpx;
+  color: #222;
+  margin-bottom: 10rpx;
+}
+.comment-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.comment-date {
+  color: #aaa;
+  font-size: 22rpx;
+}
+.comment-like {
+  display: flex;
+  align-items: center;
+  color: #ff7e5e;
+  font-size: 26rpx;
+  font-weight: bold;
+}
+.like-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 6rpx;
+} 

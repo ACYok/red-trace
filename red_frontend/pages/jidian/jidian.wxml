@@ -1,0 +1,98 @@
+<view class="container1">
+	<!-- 顶部灵位及信息区域 -->
+	<view class="memorial-top">
+		<image class="memorial-bg" src="/image/墓碑.png"></image>
+		<view class="memorial-stele">
+			<image class="portrait" src="{{item.image_path}}"></image>
+			<text class="name">{{item.lsml_name}}之灵位</text>
+			<text class="years">{{birthYear}}-{{deathYear}}</text>
+		</view>
+	</view>
+
+	<!-- 祭祀交互区域 -->
+	<view class="offer-area">
+		<view class="left-group">
+			<image class="flower1 flowers" src="/image/波斯菊.png"></image>
+			<image class="flower2 flowers" src="/image/波斯菊.png"></image>
+			<image class="flower3 flowers" src="/image/波斯菊.png"></image>
+			<image class="flower4 flowers" src="/image/波斯菊.png"></image>
+			<image class="flower5 flowers" src="/image/波斯菊.png"></image>
+			<image class="flower6 flowers" src="/image/波斯菊.png"></image>
+			<image class="fruit2" src="/image/水果篮子.png"></image>
+		</view>
+		<!-- 香炉图 -->
+		<image class="incense" src="/image/香炉.png"></image>
+		<!-- 右侧 -->
+		<view class="right-group">
+			<image class="flower7 flowers" src="/image/波斯菊.png"></image>
+			<image class="flower8 flowers" src="/image/波斯菊.png"></image>
+			<image class="flower9 flowers" src="/image/波斯菊.png"></image>
+			<image class="flower10 flowers" src="/image/波斯菊.png"></image>
+			<image class="flower11 flowers" src="/image/波斯菊.png"></image>
+			<image class="flower12 flowers" src="/image/波斯菊.png"></image>
+			<image class="fruit1" src="/image/水果篮子.png"></image>
+		</view>
+	</view>
+
+	<!-- 操作按钮区域 -->
+	<view class="operate-bar">
+		<view class="operate-item" bindtap="handleOperate" data-type="献花">
+			<image class="operate-icon" src="/image/献花.png"></image>
+			<text>献花</text>
+		</view>
+		<view class="operate-item" bindtap="handleOperate" data-type="敬酒">
+			<image class="operate-icon" src="/image/敬酒.png"></image>
+			<text>敬酒</text>
+		</view>
+		<view class="operate-item" bindtap="handleOperate" data-type="敬礼">
+			<image class="operate-icon" src="/image/敬礼.png"></image>
+			<text>敬礼</text>
+		</view>
+		<view class="operate-item" bindtap="handleOperate" data-type="点烛">
+			<image class="operate-icon" src="/image/点烛.png"></image>
+			<text>点烛</text>
+		</view>
+	</view>
+
+	<!-- 祭拜记录列表区域 -->
+	<view class="record-list">
+		<view class="record-item" wx:for="{{list}}" wx:key="index">
+			<image class="avatar" src="http://localhost:8080{{item.avatar_path}}"></image>
+			<view class="record-info">
+				<text class="nickname">{{item.user_name}}</text>
+				<text class="record-content">{{item.create_time}}为逝者做以下祭拜</text>
+				<view class="record-actions">
+					<image class="action-icon" src="/image/献花.png" wx:if="{{item.is_flower_given}}"></image>
+					<image class="action-icon" src="/image/敬酒.png" wx:if="{{item.is_toast_given}}"></image>
+					<image class="action-icon" src="/image/敬礼.png" wx:if="{{item.is_salute_given}}"></image>
+					<image class="action-icon" src="/image/点烛.png" wx:if="{{item.is_candle_given}}"></image>
+				</view>
+			</view>
+		</view>
+	</view>
+
+	<!-- 右侧统计及操作区域 -->
+	<view class="right-bar">
+		<view class="right-item" bindtap="handleShare">
+			<image class="right-icon" src="/image/分享.png"></image>
+			<text>分享</text>
+		</view>
+		<view class="right-item count-item">
+			<image class="count-icon" src="/image/献花.png"></image><text class="count">{{item.flowers_number}}次</text>
+		</view>
+		<view class="right-item count-item">
+			<image class="count-icon" src="/image/敬酒.png"></image><text class="count">{{item.toast_number}}次</text>
+		</view>
+		<view class="right-item count-item">
+			<image class="count-icon" src="/image/敬礼.png"></image><text class="count">{{item.salute_number}}次</text>
+		</view>
+		<view class="right-item count-item">
+			<image class="count-icon" src="/image/点烛.png"></image>
+			<text class="count">{{item.candle_number}}次</text>
+		</view>
+		<view class="right-item donate-item" bindtap="handleDonate">
+			<image class="right-icon" src="/image/捐赠.png"></image>
+			<text>捐赠</text>
+		</view>
+	</view>
+</view>

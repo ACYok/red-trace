@@ -1,0 +1,442 @@
+/* 基础容器样式 */
+.container {
+  padding: 0 16rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 轮播图 */
+swiper {
+  height: 300rpx;
+  margin-bottom: 16rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+.carousel-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 发布悬浮按钮 */
+.fab-button {
+  position: fixed;
+  bottom: 80rpx;
+  right: 30rpx;
+  width: 80rpx !important;
+  height: 80rpx !important;
+  border-radius: 50% !important;
+  background-color: #07c160;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  z-index: 999;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1;
+  border: none !important;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.15);
+  background-image: none !important;
+  -webkit-appearance: none !important;
+}
+.fab-button::after {
+  border: none !important;
+  display: none !important;
+}
+
+/* 话题头部 */
+.topic-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  padding: 16rpx;
+  border-radius: 8rpx;
+  margin-bottom: 16rpx;
+}
+.topic-stats {
+  display: flex;
+}
+.stat-item {
+  margin-right: 20rpx;
+}
+.stat-number {
+  font-weight: bold;
+  font-size: 28rpx;
+}
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+.follow-btn {
+  background-color: #07c160;
+  color: #fff;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  line-height: 1;
+  border: none;
+}
+.follow-btn::after {
+  border: none !important;
+}
+
+/* 过滤器 */
+.filter-bar {
+  display: flex;
+  background-color: #fff;
+  padding: 16rpx;
+  border-radius: 8rpx;
+  margin-bottom: 16rpx;
+}
+.filter-item {
+  flex: 1;
+  text-align: center;
+  padding: 8rpx;
+  font-size: 28rpx;
+  position: relative;
+}
+.filter-item.active {
+  color: #07c160;
+}
+.filter-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background-color: #07c160;
+  border-radius: 2rpx;
+}
+
+/* 帖子项 */
+.post-item {
+  background-color: #fff;
+  border-radius: 8rpx;
+  padding: 16rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+.post-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+.post-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+  object-fit: cover;
+}
+.post-user-info {
+  flex: 1;
+}
+.post-username {
+  font-weight: bold;
+  font-size: 28rpx;
+}
+.post-time {
+  font-size: 24rpx;
+  color: #999;
+}
+.post-content {
+  font-size: 28rpx;
+  margin-bottom: 12rpx;
+  line-height: 1.6;
+}
+.post-images {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 12rpx;
+  gap: 10rpx;
+}
+.post-image {
+  width: calc(33.333% - 7rpx);
+  border-radius: 8rpx;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+/* 互动区 */
+.post-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 12rpx;
+  padding-top: 8rpx;
+  border-top: 1rpx solid #f1f1f1;
+}
+.action-item {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  padding: 6rpx 0;
+}
+.action-item icon {
+  margin-right: 8rpx;
+}
+.liked {
+  color: #ff4d6a;
+}
+
+/* 评论区 */
+.comments-section {
+  background-color: #f9f9f9;
+  padding: 16rpx;
+  border-radius: 8rpx;
+  margin-top: 12rpx;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.comment-item {
+  margin-bottom: 16rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.comment-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.comment-avatar {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+  float: left;
+  object-fit: cover;
+}
+.comment-content {
+  margin-left: 62rpx;
+  background-color: #fff;
+  padding: 12rpx;
+  border-radius: 8rpx;
+  position: relative;
+}
+.comment-content::before {
+  content: '';
+  position: absolute;
+  left: -10rpx;
+  top: 16rpx;
+  width: 0;
+  height: 0;
+  border-top: 10rpx solid transparent;
+  border-bottom: 10rpx solid transparent;
+  border-right: 10rpx solid #fff;
+}
+/* 评论操作区 */
+.comment-actions {
+  display: flex;
+  margin-top: 8rpx;
+}
+
+/* 评论点赞按钮 */
+.like-btn {
+  margin-left: 16rpx;
+  font-size: 22rpx;
+  color: #999;
+  background: transparent;
+  padding: 0;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
+
+.like-btn icon {
+  margin-right: 4rpx;
+}
+
+/* 回复点赞按钮 */
+.reply-content {
+  position: relative;
+}
+
+.reply-like-btn {
+  position: absolute;
+  right: 10rpx;
+  bottom: 0;
+  font-size: 20rpx;
+  color: #999;
+  background: transparent;
+  padding: 0;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
+
+.reply-like-btn icon {
+  margin-right: 2rpx;
+}
+
+/* 去除按钮默认样式 */
+.like-btn::after,
+.reply-like-btn::after {
+  border: none !important;
+}
+.comment-user {
+  font-weight: bold;
+  font-size: 26rpx;
+  margin-bottom: 6rpx;
+}
+.comment-text {
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+.reply-btn {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #07c160;
+  background: transparent;
+  padding: 0;
+  line-height: 1;
+}
+.reply-btn::after {
+  border: none !important;
+}
+
+/* 回复 */
+.replies {
+  margin-left: 62rpx;
+  margin-top: 8rpx;
+  background-color: #f5f5f5;
+  padding: 10rpx;
+  border-radius: 8rpx;
+}
+.reply-avatar {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+  float: left;
+  object-fit: cover;
+}
+.reply-text {
+  margin-left: 48rpx;
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+.reply-at {
+  color: #07c160;
+}
+
+/* 回复输入 */
+.reply-input-wrap {
+  display: flex;
+  align-items: center;
+  margin-left: 62rpx;
+  margin-top: 8rpx;
+  animation: slideUp 0.2s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(5rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reply-input {
+  flex: 1;
+  height: 50rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 25rpx;
+  padding: 0 12rpx;
+  font-size: 22rpx;
+}
+
+/* 修复发送按钮 - 强制限制宽度 */
+.reply-submit {
+  width: 80rpx !important;
+  height: 50rpx !important;
+  line-height: 50rpx !important;
+  text-align: center;
+  background-color: #07c160;
+  color: #fff;
+  border-radius: 25rpx;
+  margin-left: 8rpx;
+  font-size: 22rpx !important;
+  padding: 0 !important;
+  border: none !important;
+  background-image: none !important;
+  -webkit-appearance: none !important;
+  box-sizing: border-box !important;
+}
+
+/* 修复取消按钮 - 强制限制宽度 */
+.reply-cancel {
+  width: 80rpx !important;
+  height: 50rpx !important;
+  line-height: 50rpx !important;
+  text-align: center;
+  background-color: #ddd;
+  color: #333;
+  border-radius: 25rpx;
+  margin-left: 8rpx;
+  font-size: 22rpx !important;
+  padding: 0 !important;
+  border: none !important;
+  background-image: none !important;
+  -webkit-appearance: none !important;
+  box-sizing: border-box !important;
+}
+
+/* 确保按钮无默认边框 */
+.reply-submit::after,
+.reply-cancel::after {
+  border: none !important;
+  display: none !important;
+}
+
+/* 新增评论 */
+.add-comment {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+}
+.comment-input {
+  flex: 1;
+  height: 60rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 30rpx;
+  padding: 0 16rpx;
+  font-size: 24rpx;
+}
+
+/* 评论发送按钮修复 */
+.send-comment {
+  width: 100rpx !important;
+  height: 60rpx !important;
+  line-height: 60rpx !important;
+  text-align: center;
+  background-color: #07c160;
+  color: #fff;
+  border-radius: 30rpx;
+  margin-left: 10rpx;
+  font-size: 24rpx !important;
+  padding: 0 !important;
+  border: none !important;
+  background-image: none !important;
+  -webkit-appearance: none !important;
+  box-sizing: border-box !important;
+}
+.send-comment::after {
+  border: none !important;
+  display: none !important;
+}
+
+/* 空状态提示 */
+.no-comments {
+  text-align: center;
+  padding: 30rpx 0;
+  color: #999;
+  font-size: 24rpx;
+  background-color: #fff;
+  border-radius: 8rpx;
+}

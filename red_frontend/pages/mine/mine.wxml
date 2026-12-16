@@ -1,0 +1,97 @@
+<!--pages/mine/mine.wxml-->
+<!-- 错误1修复：移除WXML标签内的注释（小程序不支持标签属性行内注释） -->
+<!-- 错误2修复：确保所有标签闭合，避免解析混乱 -->
+<view class="mine-bg">
+  <!-- 顶部用户信息栏 -->
+  <view class="user-header">
+    <!-- 头像容器：点击触发选择头像 -->
+    <view class="avatar-wrapper" bindtap="handleChooseAvatar" wx:if="{{!isAvatarUploading}}">
+      <!-- 头像：关闭懒加载（注：属性值用双引号，且标签内无行内注释） -->
+      <image 
+        class="avatar" 
+        src="{{userInfo.avatarPath || '/assets/avatar.png'}}" 
+        mode="widthFix"
+        lazy-load="false"
+      ></image>
+      <!-- 编辑图标 -->
+      <image 
+        class="avatar-edit-icon" 
+        src="/assets/icon-edit.png" 
+      ></image>
+    </view>
+
+    <!-- 头像上传中状态 -->
+    <view class="avatar-wrapper" wx:else>
+      <image 
+        class="avatar" 
+        src="{{userInfo.avatarPath || '/assets/avatar.png'}}" 
+        mode="widthFix"
+        lazy-load="false"
+      ></image>
+      <view class="avatar-loading"></view>
+    </view>
+
+    <!-- 用户信息 -->
+    <view class="user-info">
+      <view class="user-name">{{userInfo.userName || '未登录'}}</view>
+      <view class="user-id">ID：{{userInfo.userId || '未知'}}</view>
+    </view>
+
+    <view class="header-icons">
+      <image class="icon-btn" src="/assets/setting.png" bindtap="onSetting"></image>
+      <image class="icon-btn" src="/assets/menu.png" bindtap="onMenu"></image>
+    </view>
+  </view>
+
+  <!-- 消息通知区 -->
+  <view class="section-card">
+    <view class="section-title">服务中心</view>
+    <view class="icon-row">
+      <view class="icon-col" bindtap="onReply">
+        <image class="icon-img" src="/image/智能助手.png"></image>
+        <view class="icon-label">智能助手</view>
+      </view>
+      <view class="icon-col" bindtap="onComment">
+        <image class="icon-img" src="/image/收到的信息.png"></image>
+        <view class="icon-label">我的评论</view>
+      </view>
+      <view class="icon-col" bindtap="onRemind">
+        <image class="icon-img" src="/image/提醒.png"></image>
+        <view class="icon-label">纪念日提醒</view>
+      </view>
+      <view class="icon-col" bindtap="onDonateOther">
+        <image class="icon-img" src="/image/转赠.png"></image>
+        <view class="icon-label">他人捐赠</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 管理中心区 -->
+  <view class="section-card">
+    <view class="section-title">管理中心</view>
+    <view class="icon-row">
+      <view class="icon-col" bindtap="onCreateHero">
+        <image class="icon-img1" src="/image/新建.png"></image>
+        <view class="icon-label">创建英雄</view>
+      </view>
+      <view class="icon-col" bindtap="onMyHero">
+        <image class="icon-img1" src="/image/英雄.png"></image>
+        <view class="icon-label">我的英雄</view>
+      </view>
+      <view class="icon-col" bindtap="onSetting">
+        <image class="icon-img1" src="/image/设置.png"></image>
+        <view class="icon-label">设置</view>
+      </view>
+      <view class="icon-col" bindtap="onSuggest">
+        <image class="icon-img1" src="/image/建议信.png"></image>
+        <view class="icon-label">建议箱</view>
+      </view>
+    </view>
+    <view class="icon-row">
+      <view class="icon-col" bindtap="onMyDonate">
+        <image class="icon-img" src="/assets/my-donate.png"></image>
+        <view class="icon-label">我的捐赠</view>
+      </view>
+    </view>
+  </view>
+</view>

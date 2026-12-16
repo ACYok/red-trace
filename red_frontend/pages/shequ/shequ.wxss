@@ -1,0 +1,391 @@
+/* 基础样式保持不变 */
+/* 容器样式已移至下方合并定义 */
+
+/* 导航栏样式保持不变 */
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.back-btn {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topic-title {
+  flex: 1;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty-space {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+/* 话题头部信息保持不变 */
+.topic-header {
+  background-color: #fff;
+  padding: 30rpx 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.topic-stats {
+  display: flex;
+  gap: 40rpx;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.follow-btn {
+  padding: 12rpx 30rpx;
+  border-radius: 60rpx;
+  font-size: 26rpx;
+  line-height: 1.4;
+}
+
+.follow-btn.followed {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.follow-btn:not(.followed) {
+  background-color: #07c160;
+  color: #fff;
+}
+
+/* 发布输入框保持不变 */
+.post-input-container {
+  background-color: #fff;
+  padding: 24rpx;
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.user-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+}
+
+.post-input {
+  flex: 1;
+  min-height: 100rpx;
+  font-size: 28rpx;
+  color: #333;
+  padding: 16rpx;
+  background-color: #f5f5f5;
+  border-radius: 16rpx;
+  line-height: 1.5;
+}
+
+.post-btn {
+  align-self: flex-end;
+  background-color: #07c160;
+  color: #fff;
+  padding: 12rpx 24rpx;
+  border-radius: 60rpx;
+  font-size: 26rpx;
+  line-height: 1.4;
+}
+
+.post-btn.disabled {
+  background-color: #ccc;
+}
+
+/* 过滤器保持不变 */
+.filter-bar {
+  display: flex;
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.filter-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+}
+
+.filter-item.active {
+  color: #07c160;
+  font-weight: 500;
+}
+
+.filter-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background-color: #07c160;
+  border-radius: 2rpx;
+}
+
+/* 帖子列表保持不变 */
+.posts-list {
+  padding-bottom: 120rpx;
+}
+
+.post-item {
+  background-color: #fff;
+  margin-bottom: 16rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.post-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+}
+
+.post-user-info {
+  margin-left: 16rpx;
+  flex: 1;
+}
+
+.post-username {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.post-time {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.post-more {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.post-content {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+}
+
+/* 帖子图片保持不变 */
+.post-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.post-image {
+  width: 230rpx;
+  height: 230rpx;
+  border-radius: 10rpx;
+  object-fit: cover;
+}
+
+/* 帖子互动区保持不变 */
+.post-actions {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 10rpx;
+  border-top: 1px solid #f5f5f5;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  color: #999;
+  font-size: 24rpx;
+  padding: 10rpx 0;
+}
+
+.action-item .liked {
+  color: #ff4d6a;
+}
+
+/* 评论区保持不变 */
+.comments-section {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1px solid #f5f5f5;
+}
+
+.comment-item {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.comment-avatar {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+}
+
+.comment-content {
+  flex: 1;
+  background-color: #f5f5f5;
+  padding: 16rpx;
+  border-radius: 16rpx;
+}
+
+.comment-user {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 4rpx;
+}
+
+.comment-text {
+  font-size: 24rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+.add-comment {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.comment-input {
+  flex: 1;
+  background-color: #f5f5f5;
+  padding: 14rpx 20rpx;
+  border-radius: 60rpx;
+  font-size: 24rpx;
+}
+
+.send-comment {
+  background-color: #07c160;
+  color: #fff;
+  padding: 12rpx 24rpx;
+  border-radius: 60rpx;
+  font-size: 24rpx;
+  line-height: 1.4;
+}
+
+/* 合并后的容器样式 */
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  position: relative; /* 确保容器能正确容纳固定定位元素 */
+  padding-bottom: 150rpx; /* 底部留出空间，避免内容被按钮遮挡 */
+}
+
+/* 优化后的悬浮发布按钮 - 确保正圆形显示 */
+.fab-button {
+  position: fixed;
+  right: 30rpx;
+  bottom: 80rpx;
+  width: 120rpx !important;  /* 增加尺寸，使用!important确保优先级 */
+  height: 120rpx !important; /* 宽高严格相等 */
+  background-color: #07c160 !important;
+  color: #ffffff !important;
+  border-radius: 60rpx !important; /* 使用固定圆角值 */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 50rpx !important;
+  box-shadow: 0 8rpx 20rpx rgba(7, 193, 96, 0.4) !important;
+  z-index: 999 !important;
+  border: none !important;
+  transition: all 0.15s ease-in-out !important;
+  padding: 0 !important; /* 清除可能的内边距影响 */
+  line-height: 1 !important;
+  overflow: hidden !important;
+  transform: scale(1) !important; /* 重置可能的变形 */
+}
+
+/* 重置微信小程序button组件的默认样式 */
+button.fab-button {
+  background: none !important;
+  background-color: #07c160 !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  min-width: auto !important;
+  overflow: hidden !important;
+}
+
+/* 确保button内部文本不会导致变形 */
+button.fab-button::after {
+  border: none !important;
+  content: none !important;
+}
+
+/* 增强交互反馈 */
+.fab-button:active {
+  transform: scale(0.92); /* 点击时明显缩小 */
+  background-color: #06b056; /* 略深的绿色 */
+  box-shadow: 0 4rpx 12rpx rgba(7, 193, 96, 0.3); /* 阴影减弱 */
+}
+
+/* 可选：添加悬停效果（针对模拟器和支持的设备） */
+.fab-button:hover {
+  box-shadow: 0 10rpx 25rpx rgba(7, 193, 96, 0.5);
+}
+
+
+/* 动画效果保持并优化 */
+.post-item, .filter-item, .action-item {
+  transition: all 0.2s ease;
+}
+
+.post-item:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.action-item:active {
+  opacity: 0.7;
+}

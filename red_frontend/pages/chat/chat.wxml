@@ -1,0 +1,52 @@
+<view class="container">
+  <!-- 标题 -->
+  <view class="header">
+    <text class="title">红色记忆守护者</text>
+  </view>
+  
+  <!-- 对话历史 -->
+  <scroll-view class="chat-container" scroll-y="true" scroll-top="{{scrollTop}}">
+    <block wx:for="{{messages}}" wx:key="index">
+      <view class="message {{item.role}}">
+        <view class="avatar">
+          <image wx:if="{{item.role === 'user'}}" src="{{avatar}}"></image>
+        </view>
+        <view class="content">
+          <text>{{item.content}}</text>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 加载动画 -->
+    <view wx:if="{{isLoading}}" class="message assistant">
+      <view class="content">
+        <view class="loading">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+  
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <input 
+      class="input" 
+      placeholder="请输入关于烈士英雄、烈士陵园或红色故事的问题" 
+      confirm-type="send"
+      bindconfirm="sendMessage"
+      value="{{inputValue}}"
+      bindinput="onInput"
+    />
+    <view class="btn">
+    <button 
+  class="send-btn {{inputValue ? 'send-btn-active' : ''}}" 
+  bindtap="sendMessage" 
+  
+>
+  发送
+</button>
+</view>
+  </view>
+</view>

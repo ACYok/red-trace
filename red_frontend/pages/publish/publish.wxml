@@ -1,0 +1,46 @@
+<view class="container">
+  <!-- 导航栏 -->
+  <view class="header">
+    <view class="title">发布话题</view>
+  </view>
+
+  <!-- 表单区域 -->
+  <form bindsubmit="submitForm">
+    <!-- 话题内容 -->
+    <view class="form-item">
+      <textarea 
+        name="topic" 
+        placeholder="分享你的想法..." 
+        maxlength="500" 
+        auto-height 
+        bindinput="handleInput"
+        value="{{topic}}"
+      ></textarea>
+      <view class="word-count">{{wordCount}}/500</view>
+    </view>
+
+    <!-- 图片上传区域 -->
+    <view class="form-item">
+      <view class="upload-title">添加图片(最多3张)</view>
+      <view class="upload-container">
+        <block wx:for="{{images}}" wx:key="index">
+          <view class="image-preview">
+            <image src="{{item}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}"></image>
+            <icon type="clear" size="20" color="#ff4d4f" bindtap="removeImage" data-index="{{index}}"></icon>
+          </view>
+        </block>
+        
+        <view wx:if="{{images.length < 3}}" class="upload-btn" bindtap="chooseImage">
+          <icon type="add" size="32" color="#999"></icon>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-btn">
+      <button formType="submit" type="primary" loading="{{isSubmitting}}" disabled="{{isSubmitting}}">
+        {{isSubmitting ? '发布中...' : '发布话题'}}
+      </button>
+    </view>
+  </form>
+</view>

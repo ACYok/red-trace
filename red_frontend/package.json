@@ -1,0 +1,19 @@
+{
+  "name": "red_trace",
+  "version": "1.0.0",
+  "description": "红踪英迹小程序前端",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ACYok/red-trace.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.180.0"
+  }
+}

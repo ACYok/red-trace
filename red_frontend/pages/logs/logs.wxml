@@ -1,0 +1,130 @@
+<view class="login-page">
+  <!-- 顶部 -->
+  <view class="top-decoration"></view>
+
+  <!-- 主容器 -->
+  <view class="login-container">
+    <!-- 标题 -->
+    <view class="title-wrapper">
+      <text class="title">红踪英迹</text>
+      <text class="main-title">缅怀先烈</text>
+      <text class="sub-title">传承红色精神</text>
+    </view>
+
+    <!-- 登录 -->
+    <view class="login-card">
+      <!-- 切换标签 -->
+      <view class="tab-bar">
+        <view class="tab-item {{!isRegister ? 'active' : ''}}" bindtap="toggleMode">
+          登录
+        </view>
+        <view class="tab-item {{isRegister ? 'active' : ''}}" bindtap="toggleMode">
+          注册
+        </view>
+      </view>
+
+      <!-- 表单 -->
+      <view class="form-container">
+        <view class="input-group">
+          <!-- 手机号输入（不变，与后端phone字段对应） -->
+          <view class="input-item">
+            <icon class="input-icon" type="phone" size="20"></icon>
+            <input 
+              type="number" 
+              placeholder="请输入手机号" 
+              placeholder-class="placeholder" 
+              bindinput="handleInput" 
+              data-type="phone" 
+              value="{{formData.phone}}"
+              maxlength="11"
+            ></input>
+          </view>
+
+          <!-- 密码输入（新增显示/隐藏切换，与后端password字段对应） -->
+          <view class="input-item">
+            <icon class="input-icon" type="lock" size="20"></icon>
+            <input 
+              type="{{showPassword ? 'text' : 'password'}}" 
+              placeholder="请输入密码" 
+              placeholder-class="placeholder" 
+              bindinput="handleInput" 
+              data-type="password" 
+              value="{{formData.password}}"
+              maxlength="20"
+            ></input>
+            <!-- 密码显示/隐藏图标 -->
+            <icon 
+              class="toggle-icon" 
+              type="{{showPassword ? 'eye-o' : 'eye'}}" 
+              size="20" 
+              bindtap="togglePasswordVisibility"
+            ></icon>
+          </view>
+
+          <!-- 注册额外字段：用户名（新增，与后端user_name字段对应） -->
+          <view class="input-item" wx:if="{{isRegister}}">
+            <icon class="input-icon" type="user" size="20"></icon>
+            <input 
+              type="text" 
+              placeholder="请输入用户名" 
+              placeholder-class="placeholder" 
+              bindinput="handleInput" 
+              data-type="userName" 
+              value="{{formData.userName}}"
+              maxlength="20"
+            ></input>
+          </view>
+
+          <!-- 注册额外字段：确认密码（保留，新增显示/隐藏切换） -->
+          <view class="input-item" wx:if="{{isRegister}}">
+            <icon class="input-icon" type="lock" size="20"></icon>
+            <input 
+              type="{{showConfirmPassword ? 'text' : 'password'}}" 
+              placeholder="请确认密码" 
+              placeholder-class="placeholder" 
+              bindinput="handleInput" 
+              data-type="confirmPassword" 
+              value="{{formData.confirmPassword}}"
+              maxlength="20"
+            ></input>
+            <!-- 确认密码显示/隐藏图标 -->
+            <icon 
+              class="toggle-icon" 
+              type="{{showConfirmPassword ? 'eye-o' : 'eye'}}" 
+              size="20" 
+              bindtap="toggleConfirmPasswordVisibility"
+            ></icon>
+          </view>
+
+          <!-- 移除：验证码相关字段（与后端逻辑一致，无需验证码） -->
+        </view>
+
+        <!-- 忘记密码（不变，仅登录显示） -->
+        <view class="forget-password" wx:if="{{!isRegister}}">
+          <text bindtap="goForget">忘记密码？</text>
+        </view>
+
+        <!-- 提交按钮（不变，加载状态与后端请求同步） -->
+        <button 
+          class="submit-btn" 
+          bindtap="handleSubmit" 
+          loading="{{loading}}"
+          disabled="{{!formData.phone || !formData.password || (isRegister && (!formData.userName || !formData.confirmPassword))}}"
+        >
+          {{isRegister ? '注册账号' : '登录'}}
+        </button>
+      </view>
+    </view>
+
+    <!-- 底部提示（不变，合规性说明） -->
+    <view class="bottom-text">
+      登录即表示同意
+      <text class="agreement">《用户协议》</text>
+      和
+      <text class="agreement">《隐私政策》</text>
+    </view>
+  </view>
+
+  <!-- 背景装饰 -->
+  <view class="bg-decoration"></view>
+</view>

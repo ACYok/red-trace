@@ -1,0 +1,120 @@
+<view class="container">
+  <button class="fab-button" bindtap="showPostModal">+</button>
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="back-btn" bindtap="onBackTap">
+      <icon type="back" size="24" color="#333"></icon>
+    </view>
+    <view class="topic-title"># 好人好事分享 #</view>
+    <view class="empty-space"></view>
+  </view>
+
+  <!-- 话题头部信息 -->
+  <view class="topic-header">
+    <view class="topic-stats">
+      <view class="stat-item">
+        <text class="stat-number">12.5k</text>
+        <text class="stat-label">讨论</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number">3.2m</text>
+        <text class="stat-label">阅读</text>
+      </view>
+    </view>
+    <button class="follow-btn" bindtap="onFollowTap">
+      <text wx:if="{{!isFollowing}}">关注话题</text>
+      <text wx:else>已关注</text>
+    </button>
+  </view>
+
+  <!-- 发布输入框 -->
+  <view class="post-input-container">
+    <image class="user-avatar" src="{{userAvatar}}" mode="widthFix"></image>
+    <textarea 
+      class="post-input" 
+      placeholder="分享你遇到的好人好事..."
+      bindinput="onInputChange"
+      value="{{inputContent}}"
+    ></textarea>
+    <button class="post-btn" bindtap="onPostTap" disabled="{{!inputContent}}">发布</button>
+  </view>
+
+  <!-- 内容过滤器 -->
+  <view class="filter-bar">
+    <view class="filter-item active">最新</view>
+    <view class="filter-item">热门</view>
+    <view class="filter-item">关注</view>
+  </view>
+
+  <!-- 内容列表 -->
+  <view class="posts-list">
+    <!-- 帖子项 -->
+    <view class="post-item" wx:for="{{posts}}" wx:key="id">
+      <view class="post-header">
+        <image class="post-avatar" src="{{item.avatar}}" mode="widthFix"></image>
+        <view class="post-user-info">
+          <view class="post-username">{{item.username}}</view>
+          <view class="post-time">{{item.time}}</view>
+        </view>
+        <view class="post-more">
+          <icon type="ellipsis" size="20" color="#999"></icon>
+        </view>
+      </view>
+      
+      <view class="post-content">{{item.content}}</view>
+      
+      <!-- 帖子图片 -->
+      <view class="post-images" wx:if="{{item.images.length > 0}}">
+        <image 
+          class="post-image" 
+          wx:for="{{item.images}}" 
+          wx:key="index" 
+          src="{{item}}" 
+          mode="widthFix"
+        ></image>
+      </view>
+      
+      <!-- 帖子互动区 -->
+      <view class="post-actions">
+        <view class="action-item" bindtap="onLikeTap" data-id="{{item.id}}">
+          <icon 
+            type="like" 
+            size="18" 
+            color="{{item.liked ? '#ff4d6a' : '#999'}}"
+          ></icon>
+          <text class="{{item.liked ? 'liked' : ''}}">{{item.likes}}</text>
+        </view>
+        <view class="action-item" bindtap="onCommentTap" data-id="{{item.id}}">
+          <icon type="comment" size="18" color="#999"></icon>
+          <text>{{item.comments}}</text>
+        </view>
+        <view class="action-item" bindtap="onShareTap" data-id="{{item.id}}">
+          <icon type="share" size="18" color="#999"></icon>
+          <text>分享</text>
+        </view>
+      </view>
+      
+      <!-- 评论区 -->
+      <view class="comments-section" wx:if="{{item.showComments}}">
+        <view class="comment-item" wx:for="{{item.commentsList}}" wx:key="cid">
+          <image class="comment-avatar" src="{{item.avatar}}" mode="widthFix"></image>
+          <view class="comment-content">
+            <view class="comment-user">{{item.username}}</view>
+            <view class="comment-text">{{item.text}}</view>
+          </view>
+        </view>
+        <view class="add-comment">
+          <input 
+            class="comment-input" 
+            placeholder="添加评论..."
+            bindinput="onCommentInput"
+            data-id="{{item.id}}"
+          ></input>
+          <button class="send-comment">发送</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+
+</view>

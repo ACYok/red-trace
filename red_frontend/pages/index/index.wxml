@@ -1,0 +1,34 @@
+<!--index.wxml-->
+<view class="main-bg">
+  <!-- 顶部两张小图 -->
+  <view class="top-row">
+    <view class="top-img-box" data-idx="0" bindtap="onTopImgTap">
+      <image class="top-img" src="/image/OIP-C.jpg" mode="aspectFill"></image>
+      <view class="img-title">烈士英名录</view>
+    </view>
+    <view class="top-img-box" data-idx="1" bindtap="onTopImgTap">
+      <image class="top-img" src="/image/R-C.jpg" mode="aspectFill"></image>
+      <view class="img-title">烈士陵园</view>
+    </view>
+  </view>
+  <!-- 中间大图 -->
+  <view class="center-img-box" bindtap="onCenterImgTap">
+    <image class="center-img" src="/image/rmyxjlb.jpg" mode="aspectFill"></image>
+    <view class="center-title">人民英雄纪念碑</view>
+  </view>
+  <!-- 新闻三栏 -->
+  <view class="news-section">
+    <view class="news-header">
+      <text class="news-title {{tabIndex === index ? 'highlight' : ''}}" wx:for="{{tabs}}" wx:key="index" data-idx="{{index}}" bindtap="onTabChange">{{item}}</text>
+    </view>
+    <view class="news-list">
+      <view class="news-item" wx:for="{{newsList[tabIndex]}}" wx:key="index" data-idx="{{index}}" bindtap="onNewsTap">
+        <view class="news-dot"></view>
+        <text class="news-text">{{item.title}}</text>
+        <text class="news-date">{{item.date}}</text>
+      </view>
+    </view>
+  </view>
+  <!-- 底部导航栏 -->
+
+</view>

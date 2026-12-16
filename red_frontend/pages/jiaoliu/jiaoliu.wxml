@@ -1,0 +1,157 @@
+<view class="container">
+  <!-- 轮播图 -->
+  <swiper 
+    indicator-dots="{{true}}" 
+    autoplay="{{true}}" 
+    interval="5000" 
+    duration="500" 
+    circular="{{true}}" 
+    indicator-color="#ccc" 
+    indicator-active-color="#fff"
+  >
+    <swiper-item wx:for="{{lunbotuList}}" wx:key="index">
+      <image src="{{item.imgUrl}}" mode="widthFix" class="carousel-img"></image>
+    </swiper-item>
+  </swiper>
+
+  <!-- 发布按钮（悬浮） -->
+  <button class="fab-button" bindtap="navigateToPublishPage">＋</button>
+
+  <!-- 话题头部信息 -->
+  <view class="topic-header">
+    <view class="topic-stats">
+      <view class="stat-item">
+        <text class="stat-number">12.5k</text>
+        <text class="stat-label">讨论</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number">3.2m</text>
+        <text class="stat-label">阅读</text>
+      </view>
+    </view>
+    <button class="follow-btn" bindtap="onFollowTap">
+      <text wx:if="{{!isFollowing}}">关注话题</text>
+      <text wx:else>已关注</text>
+    </button>
+  </view>
+
+  <!-- 内容过滤器 -->
+  <view class="filter-bar">
+    <view class="filter-item active">最新</view>
+    <view class="filter-item">热门</view>
+    <view class="filter-item">关注</view>
+  </view>
+
+  <!-- 内容列表 -->
+  <view class="posts-list">
+    <!-- 帖子项 -->
+    <view class="post-item" wx:for="{{toplist}}" wx:key="huati_id" wx:for-item="topic">
+      <view class="post-header">
+        <image class="post-avatar" src="http://localhost:8080{{topic.avatar_path}}" mode="widthFix"></image>
+        <view class="post-user-info">
+          <view class="post-username">{{topic.user_name}}</view>
+          <view class="post-time">{{topic.time}}</view>
+        </view>
+      </view>
+
+      <view class="post-content">{{topic.topic}}</view>
+
+      <!-- 帖子图片 -->
+      <view class="post-images">
+        <image class="post-image" src="http://localhost:8080{{topic.image_url1}}" mode="widthFix" wx:if="{{topic.image_url1}}"></image>
+        <image class="post-image" src="http://localhost:8080{{topic.image_url2}}" mode="widthFix" wx:if="{{topic.image_url2}}"></image>
+        <image class="post-image" src="http://localhost:8080{{topic.image_url3}}" mode="widthFix" wx:if="{{topic.image_url3}}"></image>
+      </view>
+
+      <!-- 帖子互动区 -->
+      <view class="post-actions">
+        <view class="action-item" bindtap="onLikeTap" data-id="{{topic.huati_id}}">
+          <icon type="like" size="18" color="{{topic.liked ? '#ff4d6a' : '#999'}}"></icon>
+          <text class="{{topic.liked ? 'liked' : ''}}">{{topic.like_number}}</text>
+        </view>
+       <view class="action-item" bindtap="onCommentTap" data-huati-id="{{topic.huati_id}}">
+          <icon type="comment" size="18" color="#999"></icon>
+          <text>{{topic.comments_count || 0}}</text>
+        </view>
+        <view class="action-item" bindtap="onShareTap" data-id="{{topic.huati_id}}">
+          <icon type="share" size="18" color="#999"></icon>
+          <text>分享</text>
+        </view>
+      </view>
+
+      <!-- 评论区 -->
+      <view class="comments-section" wx:if="{{topic.showComments}}">
+        <!-- 评论列表 -->
+        <view class="comment-item" wx:for="{{topic.comments}}" wx:key="comments_id" wx:for-item="comment">
+          <image class="comment-avatar" src="http://localhost:8080{{comment.avatar_path}}" mode="widthFix"></image>
+          <view class="comment-content">
+            <view class="comment-user">{{comment.user_name}}</view>
+            <view class="comment-text">{{comment.comment}}</view>
+            <!-- 回复和点赞按钮 -->
+            <view class="comment-actions">
+
+              <button class="reply-btn" bindtap="onReplyTap" 
+                data-huatiid="{{topic.huati_id}}"
+                data-commentid="{{comment.comments_id}}"
+                data-username="{{comment.user_name}}"
+              >
+                回复
+              </button>
+              <button class="like-btn" bindtap="onCommentLikeTap"
+                data-commentid="{{comment.comments_id}}"
+                data-huatiid="{{topic.huati_id}}"
+              >
+                <icon type="like" size="16" color="{{comment.isLiked ? '#ff4d6a' : '#999'}}"></icon>
+                <text>{{comment.like_number || 0}}</text>
+              </button>
+            </view>
+          </view>
+          
+          <!-- 回复列表 -->
+          <view class="replies" wx:for="{{comment.replies}}" wx:key="reply_id" wx:for-item="reply">
+            <image class="reply-avatar" src="http://localhost:8080{{reply.avatar_path}}" mode="widthFix"></image>
+            <view class="reply-content">
+              <text class="reply-text">
+                <text class="reply-at">@{{reply.target_username}} </text>
+                {{reply.comment}}
+              </text>
+              <button class="reply-like-btn" bindtap="onReplyLikeTap"
+                data-replyid="{{reply.comments_id}}"  
+                data-commentid="{{comment.comments_id}}"
+                data-huatiid="{{topic.huati_id}}"
+                hover-class="btn-hover"  
+              >
+                <icon type="like" size="14" color="{{reply.isLiked ? '#ff4d6a' : '#999'}}"></icon>
+                <text>{{reply.like_number || 0}}</text>
+              </button>
+    
+            </view>
+          </view>
+          
+          <!-- 回复输入框（仅当前回复时显示） -->
+          <view class="reply-input-wrap" 
+            wx:if="{{replyingTo && replyingTo.huatiId === topic.huati_id && replyingTo.commentId === comment.comments_id}}">
+            <input class="reply-input" 
+              placeholder="回复 @{{replyingTo.username}}..." 
+              value="{{replyContent}}" 
+              bindinput="onReplyInput">
+            </input>
+            <button class="reply-submit" bindtap="onReplySubmit">发送</button>
+            <button class="reply-cancel" bindtap="onCancelReply">取消</button>
+          </view>
+        </view>
+        
+        <!-- 新增评论输入 -->
+        <view class="add-comment">
+          <input class="comment-input" 
+            placeholder="添加评论..." 
+            value="{{commentContent[topic.huati_id] || ''}}"
+            bindinput="onCommentInput" 
+            data-id="{{topic.huati_id}}">
+          </input>
+          <button class="send-comment" bindtap="onSendComment" data-id="{{topic.huati_id}}">发送</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

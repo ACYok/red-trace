@@ -1,0 +1,22 @@
+<!-- 城市烈士英名录页面 -->
+<view class="city-martyrs-container">
+  <!-- 烈士列表 -->
+  <view class="martyrs-list">
+    <view class="martyr-card" wx:for="{{filteredMartyrs}}" wx:key="lsml_id" bindtap="goToDetail"  data-id="{{item.lsml_id}}">
+      <image class="martyr-image" src="{{item.image_path || '/images/default_martyr.png'}}" mode="aspectFill"></image>
+      <view class="martyr-info">
+        <text class="martyr-name">{{item.lsml_name}}</text>
+        <text class="martyr-years">{{item.life_time || '不详'}}</text>
+
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载提示 -->
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+  
+  <!-- 无数据提示 -->
+  <view class="empty" wx:if="{{!loading && filteredMartyrs.length === 0}}">
+    <text>暂无烈士信息</text>
+  </view>
+</view>

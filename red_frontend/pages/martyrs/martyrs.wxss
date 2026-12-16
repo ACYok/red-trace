@@ -1,0 +1,171 @@
+.martyrs-container {
+  min-height: 100vh;
+  background-color: #fcd8b0;
+  padding-bottom: 20rpx;
+}
+
+/* 顶部栏样式 */
+.header {
+  background: #ff5a5a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 16px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.back-btn {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+}
+
+/* 搜索栏样式 */
+.search-bar {
+  background-color: #fff;
+  padding: 20rpx 30rpx;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  height: 72rpx;
+  background-color: #f5f5f5;
+  border-radius: 36rpx;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+}
+
+.search-btn {
+  width: 72rpx;
+  height: 72rpx;
+  background-color: #ff5c6c;
+  border-radius: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 20rpx;
+  color: #fff;
+  font-size: 32rpx;
+}
+
+/* 区域烈士英名录样式 */
+.section-title {
+  background-color: #ff5c6c;
+  color: #fff;
+  font-size: 32rpx;
+  padding: 20rpx 30rpx;
+  margin-top: 20rpx;
+}
+
+.province-list {
+  background: #fcd8b0;
+  padding: 0 0 20rpx 0;
+}
+
+.province-row {
+  display: flex;
+  justify-content: space-around;
+  margin: 0 0 0 0;
+}
+
+.province-card {
+  background: #ffe3e3;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 8rpx #e0bfbf;
+  width: 44%;
+  margin: 20rpx 0 0 0;
+  padding: 24rpx 0 24rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.province-name-box {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.province-name {
+  color: #ff5c6c;
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
+}
+
+.province-divider {
+  width: 80%;
+  height: 2rpx;
+  background: #bfa6a6;
+  margin: 10rpx 0;
+}
+
+.province-subtitle {
+  font-size: 26rpx;
+  color: #222;
+  text-align: center;
+  margin-top: 10rpx;
+}
+
+.province-row-divider {
+  width: 100%;
+  height: 2rpx;
+  background: #bfa6a6;
+  margin: 20rpx 0 0 0;
+}
+
+/* 烈士推荐样式 */
+.recommend-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.location {
+  font-size: 28rpx;
+}
+
+.martyrs-list {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20rpx;
+  justify-content: space-between;
+}
+
+.martyr-card {
+  width: 45%;
+  background-color: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.martyr-image {
+  width: 100%;
+  height: 320rpx;
+}
+
+.martyr-info {
+  padding: 16rpx;
+  display: flex;
+  justify-content: space-between;
+  background-color: #f5f5f5;
+}
+
+.martyr-name {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.martyr-years {
+  font-size: 24rpx;
+  color: #666;
+}

@@ -1,0 +1,67 @@
+{
+  "pages": [
+    "pages/logs/logs",
+    "pages/index/index",
+    
+    "pages/dt/dt",
+    "pages/mine/mine",
+    "pages/martyrs/martyrs",
+    "pages/monument/monument",
+    "pages/martyrsDetail/martyrsDetail",
+    "pages/cityMartyrs/cityMartyrs",
+    "pages/character/character",
+    "pages/jidian/jidian",
+    "pages/martyrsIntro/martyrsIntro",
+    "pages/search/search",
+    "pages/chat/chat",
+    "pages/publish/publish",
+    "pages/jiaoliu/jiaoliu"
+  ],
+  "plugins": {
+    "WechatSI": {
+			"version": "0.3.1",
+			"provider": "wx069ba97219f66d99"
+        }
+  },
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "红踪英迹",
+    "navigationBarBackgroundColor": "#f5ecdc"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4CAF50",
+    "backgroundColor": "#f5ecdc",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "image/index.png",
+        "selectedIconPath": "image/indexl.png"
+      },
+      {
+        "pagePath": "pages/dt/dt",
+        "text": "英雄地图",
+        "iconPath": "image/dt.png",
+        "selectedIconPath": "image/dtl.png"
+      },
+      {
+        "pagePath": "pages/jiaoliu/jiaoliu",
+        "text": "社区",
+        "iconPath": "image/社区未选中.png",
+        "selectedIconPath": "image/社区选中.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "image/mine.png",
+        "selectedIconPath": "image/minel.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

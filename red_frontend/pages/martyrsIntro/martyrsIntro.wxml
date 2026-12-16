@@ -1,0 +1,88 @@
+<view class="cemetery-intro-container">
+
+  <!-- 陵园图片和基本信息 -->
+  <view class="cemetery-intro-card">
+    <image class="cemetery-intro-img" src="{{info.image_path}}" mode="aspectFill" />
+    <view class="cemetery-intro-info">
+      <text class="cemetery-intro-name">{{info.lsly_name}}</text>
+      <text class="cemetery-intro-address">地址：{{info.address}}</text>
+    </view>
+  </view>
+  <!-- 简介内容 -->
+  <view class="cemetery-intro-section">
+    <view class="cemetery-intro-section-title">简介</view>
+    <view class="cemetery-intro-section-content">{{info.profile}}</view>
+  </view>
+  <!-- 操作按钮 -->
+  <view class="cemetery-intro-actions">
+    <view class="action-btn" bindtap="onMessage">
+      <image class="action-icon" src="/image/message.png" />
+      <text>留言</text>
+    </view>
+    <view class="action-btn" bindtap="onSalute">
+      <image class="action-icon" src="/image/敬礼.png" />
+      <text>敬礼</text>
+    </view>
+    <view class="action-btn" bindtap="onLike">
+      <image class="action-icon" src="/image/点赞.png" />
+      <text>点赞</text>
+    </view>
+    <view class="action-btn" style="opacity:0.6;">
+      <image class="action-icon" src="/image/捐赠.png" />
+      <text>捐赠</text>
+    </view>
+  </view>
+  <!-- 三大按钮区 -->
+  <view class="cemetery-top-actions">
+    <view class="top-action-btn">
+      <image class="top-action-icon" src="/image/献花.png" />
+      <view class="top-action-label">敬献花圈</view>
+      <view class="top-action-count">{{flowerCount}}人次</view>
+    </view>
+    <view class="top-action-btn">
+      <image class="top-action-icon" src="/image/敬礼.png" />
+      <view class="top-action-label">敬礼</view>
+      <view class="top-action-count">{{info.salute_number}}人次</view>
+    </view>
+    <view class="top-action-btn">
+      <image class="top-action-icon" src="/image/捐赠.png" />
+      <view class="top-action-label">点赞</view>
+      <view class="top-action-count">{{info.like_number}}人次</view>
+    </view>
+  </view>
+  <!-- 留言输入区 -->
+  <view class="comment-input-area">
+    <view class="comment-identity-row">
+      <text>我是来自</text>
+      <picker mode="selector" range="{{provinceList}}" value="{{provinceIndex}}" bindchange="onProvinceChange">
+        <text class="picker-text">{{provinceList[provinceIndex]}}</text>
+      </picker>
+      <picker mode="selector" range="{{cityList}}" value="{{cityIndex}}" bindchange="onCityChange">
+        <text class="picker-text">{{cityList[cityIndex]}}</text>
+      </picker>
+      <text>的一名</text>
+      <picker mode="selector" range="{{jobList}}" value="{{jobIndex}}" bindchange="onJobChange">
+        <text class="picker-text">{{jobList[jobIndex]}}</text>
+      </picker>
+    </view>
+    <view class="comment-textarea-row">
+      <input class="comment-input" maxlength="50" placeholder="对英烈们说：" value="{{commentInput}}" bindinput="onCommentInput" />
+      <button class="comment-btn" bindtap="onSubmitComment">留言</button>
+    </view>
+  </view>
+  <!-- 实时留言标题 -->
+  <view class="realtime-title">实时留言</view>
+  <!-- 留言列表 -->
+  <view class="comment-list">
+    <view class="comment-item" wx:for="{{commentList}}" wx:key="id">
+      <view class="comment-content">{{item.content}}</view>
+      <view class="comment-meta">
+        <text class="comment-date">{{item.date}}</text>
+        <view class="comment-like" bindtap="onLikeComment" data-id="{{item.id}}">
+          <image class="like-icon" src="/image/like.png" />
+          <text>{{item.like}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view> 

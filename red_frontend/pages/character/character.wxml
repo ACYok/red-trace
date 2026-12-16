@@ -1,0 +1,39 @@
+<view class="figure-detail-container">
+
+  <!-- 人物信息卡片 -->
+  <view class="figure-detail-card">
+    <image class="figure-detail-img" src="{{info.image_path}}" mode="aspectFill" />
+    <view class="figure-detail-info">
+      <text class="figure-detail-name">{{info.sdkm_name}}</text>
+      <text class="figure-detail-years">{{info.years}}</text>
+      <text class="figure-detail-job">{{info.job}}</text>
+      <text class="figure-detail-birth">出生日期：{{info.birthday}}</text>
+      <text class="figure-detail-death">逝世日期：{{info.dathday}}</text>
+      <text class="figure-detail-main">主要事迹：{{info.majorevents}}</text>
+    </view>
+  </view>
+  <!-- 操作按钮 -->
+  <view class="figure-detail-actions">
+    <view class="action-btn" bindtap="onMessage">
+      <image class="action-icon" src="/image/message.png" />
+      <text>留言</text>
+    </view>
+    <view class="action-btn" bindtap="onSalute">
+      <image class="action-icon" src="/image/敬礼.png" />
+      <text>敬礼({{info.salute_number}})</text>
+    </view>
+    <view class="action-btn" bindtap="onLike">
+      <image class="action-icon" src="/image/like.png" />
+      <text>点赞({{info.like_number}})</text>
+    </view>
+    <view class="action-btn" style="opacity:0.6;">
+      <image class="action-icon" src="/image/donate.png" />
+      <text>捐赠({{donateCount}})</text>
+    </view>
+  </view>
+  <!-- 详细事迹 -->
+  <view class="figure-detail-section">
+    <view class="figure-detail-section-title">详细事迹</view>
+    <view class="figure-detail-section-content">{{info.events}}</view>
+  </view>
+</view>

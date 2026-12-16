@@ -1,0 +1,36 @@
+<view class="martyrs-bg">
+  <!-- 顶部栏 -->
+  <!-- <view class="martyrs-header">
+    <view class="martyrs-title">烈士陵园</view>
+  </view> -->
+  <!-- 搜索栏 -->
+  <view class="martyrs-search-bar">
+    <input class="martyrs-search-input" placeholder="请输入烈士陵园名称" />
+    <view class="martyrs-search-btn">🔍</view>
+  </view>
+  <map id="myMap" longitude="110.48695" latitude="29.12787" scale="10" 
+    markers="{{markers}}"  bindmarkertap="onMarkerTap"
+    style="width: 100%; height: 200px;" show-location></map>
+  <!-- 附近的烈士陵园 -->
+  <view class="martyrs-section-title">
+    <text>附近的烈士陵园</text>
+    <view class="title">📍{{selectedProvince}}</view>
+<picker 
+  mode="selector"
+  range="{{areaList}}"   
+  value="{{selectedIndex}}"  
+  bindchange="onProvinceChange" 
+>
+  <view class="picker-btn">点击选择</view>
+</picker>
+  </view>
+  <view class="martyrs-cemetery-list">
+    <view class="martyrs-cemetery-card" wx:for="{{cemeteryList}}" wx:key="name" bindtap="goToDetail" data-info="{{item}}">
+      <image class="martyrs-cemetery-img" src="{{item.image_path}}" mode="aspectFill" />
+      <view class="martyrs-cemetery-info">
+        <text class="martyrs-cemetery-name">{{item.lsly_name}}</text>
+        <text class="martyrs-cemetery-address">地址：{{item.address}}</text>
+      </view>
+    </view>
+  </view>
+</view>

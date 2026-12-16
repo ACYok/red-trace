@@ -1,0 +1,54 @@
+<!-- 烈士英名录页面 -->
+<view class="martyrs-container">
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="请输入烈士名字"
+    bindinput="handleInput" />
+    <view class="search-btn" bindtap="gotosearch">🔍</view>
+  </view>
+  <!-- 地区烈士英名录 -->
+  <view class="section-title">湖南省烈士英名录</view>
+  <view class="province-list">
+    <block wx:for="{{provinceRows}}" wx:key="row">
+      <view class="province-row">
+        <block wx:for="{{item}}" wx:key="name">
+          <view class="province-card" bindtap="goToCityMartyrs" data-city="{{item.name}}">
+            <view class="province-name-box">
+              <view class="province-name">{{item.name}}</view>
+            </view>
+            <view class="province-divider"></view>
+            <view class="province-subtitle">烈士英名录</view>
+          </view>
+        </block>
+      </view>
+      <view class="province-row-divider"></view>
+    </block>
+  </view>
+
+  <!-- 烈士推荐 -->
+  <view class="section-title recommend-title">
+    <text>烈士推荐</text>
+  <!-- 显示已选省份 -->
+ <!-- 普通选择器 -->
+    <view class="title">📍{{selectedProvince}}</view>
+      <picker 
+        mode="selector"
+        range="{{provinceList}}"   
+        value="{{selectedIndex}}"  
+        bindchange="onProvinceChange" 
+      >
+        <view class="picker-btn">点击选择</view>
+      </picker>
+  </view>
+
+  <view class="martyrs-list">
+    <view class="martyr-card" wx:for="{{martyrs}}" wx:key="name" bindtap="goToDetail" data-item="{{item}}">
+      <image class="martyr-image" src="{{item.image_path}}" mode="aspectFill"></image>
+      <view class="martyr-info">
+        <text class="martyr-name">{{item.lsml_name}}</text>
+        <text class="martyr-years">{{item.life_time}}</text>
+      </view>
+    </view>
+  </view>
+</view>

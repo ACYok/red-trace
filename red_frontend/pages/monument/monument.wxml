@@ -1,0 +1,42 @@
+<!-- monument.wxml -->
+<view class="monument-container">
+  <!-- 顶部栏 -->
+  <!-- <view class="header">
+    <view class="title">人民英雄纪念碑</view>
+  </view> -->
+  <!-- 纪念碑图片 -->
+  <image class="monument-img" src="/image/rmyxjlb.jpg" mode="aspectFill"></image>
+  <!-- 鲜花/鞠躬按钮 -->
+  <view class="action-row">
+    <button class="action-btn" bindtap="onFlower">敬献花圈
+      <view class="action-count">{{flowerCount}}人次</view>
+    </button>
+    <button class="action-btn" bindtap="onBow">鞠躬
+      <view class="action-count">{{bowCount}}人次</view>
+    </button>
+  </view>
+  <!-- 留言输入区 -->
+  <view class="comment-input-row">
+    <picker mode="multiSelector" range="{{[provinces, cities[multiIndex[0]]]}}" value="{{multiIndex}}" bindchange="onMultiPickerChange" bindcolumnchange="onMultiPickerColumnChange">
+      <view class="picker">
+        {{province || '请选择省份'}} {{city || '请选择城市'}}
+      </view>
+    </picker>
+    <input class="input-name" placeholder="姓名/职业" bindinput="onNameInput" value="{{name}}" />
+    <input class="input-comment" placeholder="对英烈们说：" maxlength="50" bindinput="onCommentInput" value="{{comment}}" />
+    <button class="submit-btn" bindtap="onSubmit">留言</button>
+  </view>
+  <!-- 实时留言区 -->
+  <view class="realtime-title">实时留言</view>
+  <view class="comment-list">
+    <block wx:for="{{comments}}" wx:key="note_id">
+      <view class="comment-item">
+        <view class="comment-text">{{item.note}}</view>
+        <view class="comment-like" bindtap="onLike" data-note_id="{{item.note_id}}">
+          <image src="/image/like.png"class="like-icon"></image>
+          <text>{{item.like_number}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>
